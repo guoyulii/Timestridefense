@@ -93,6 +93,41 @@ as successful mitigation.
 All small artifacts and the full run log are under `results/backtime/fire_v2/`;
 the two large per-sample diagnostic arrays are v0.3.0 release assets.
 
+### FIRE-v3 first pass
+
+Run completed at `2026-12-10 23:27:24 CST` with exit code 0. Existing BackTime
+artifacts and the frozen poisoned victim were reused. The patch's synthetic core
+test passed before the experiment.
+
+| Metric | Value |
+|---|---:|
+| Raw clean MAE | 16.654894 |
+| Defended clean MAE | 16.646070 |
+| Clean MAE delta | -0.008823 |
+| Raw attack MAE | 10.971826 |
+| Defended attack MAE | 10.935507 |
+| Attack MAE gain | -0.036319 |
+| Raw non-attacked MAE on triggered inputs | 16.941826 |
+| Defended non-attacked MAE on triggered inputs | 16.934433 |
+| Non-attacked MAE delta | -0.007393 |
+| Mean attack / clean acceptance | 0.994507 / 0.997158 |
+| Attack / clean suspicious-coordinate rate | 0.022749 / 0.012086 |
+| Attack violation before / after, mean | 1.439975 / 1.253616 |
+| Clean violation before / after, mean | 1.268959 / 0.867833 |
+| Attack / clean solver steps, mean | 4.644990 / 4.508920 |
+| Safe-violation attack-vs-clean AUROC / AUPRC (debug only) | 0.763626 / 0.708608 |
+
+Attack MAE decreased, the opposite of the desired mitigation direction. The
+solver also failed the mandatory numerical sanity check: violation-after was not
+substantially lower than violation-before for attack coordinates, and median,
+90th, and 99th percentile step counts all hit the configured maximum of five.
+Per the supplied case C rule, this run is classified as a solver/numerical
+failure before making a final mechanism judgment. No first-pass parameter was
+tuned and no successful-defense claim is made.
+
+Small artifacts are under `results/backtime/fire_v3/`; full attack and clean
+diagnostic NPZ files are v0.4.0 release assets.
+
 ### FoRC
 
 | Stage | Clean MAE | Attack MAE |

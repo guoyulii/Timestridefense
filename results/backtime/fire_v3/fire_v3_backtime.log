@@ -1,0 +1,186 @@
+[FIRE-v3] device: cuda
+[FIRE] Loading victim checkpoint: outputs/fire/PEMS03_backtime_FEDformer_1212/victim_poisoned.pth
+[FIRE-v3] Collecting chronological training transitions...
+Chronological forecast:   0%|          | 0/62 [00:00<?, ?it/s]Chronological forecast:   2%|▏         | 1/62 [00:00<00:17,  3.49it/s]Chronological forecast:   6%|▋         | 4/62 [00:00<00:05, 10.92it/s]Chronological forecast:  11%|█▏        | 7/62 [00:00<00:04, 13.23it/s]Chronological forecast:  15%|█▍        | 9/62 [00:00<00:04, 12.86it/s]Chronological forecast:  19%|█▉        | 12/62 [00:00<00:03, 15.61it/s]Chronological forecast:  23%|██▎       | 14/62 [00:01<00:03, 14.07it/s]Chronological forecast:  26%|██▌       | 16/62 [00:01<00:03, 13.47it/s]Chronological forecast:  29%|██▉       | 18/62 [00:01<00:03, 13.06it/s]Chronological forecast:  32%|███▏      | 20/62 [00:01<00:03, 12.73it/s]Chronological forecast:  35%|███▌      | 22/62 [00:01<00:03, 12.56it/s]Chronological forecast:  39%|███▊      | 24/62 [00:01<00:02, 13.74it/s]Chronological forecast:  42%|████▏     | 26/62 [00:01<00:02, 14.04it/s]Chronological forecast:  45%|████▌     | 28/62 [00:02<00:02, 13.27it/s]Chronological forecast:  48%|████▊     | 30/62 [00:02<00:02, 14.05it/s]Chronological forecast:  53%|█████▎    | 33/62 [00:02<00:01, 14.81it/s]Chronological forecast:  56%|█████▋    | 35/62 [00:02<00:01, 13.96it/s]Chronological forecast:  60%|█████▉    | 37/62 [00:02<00:01, 13.21it/s]Chronological forecast:  63%|██████▎   | 39/62 [00:02<00:01, 13.67it/s]Chronological forecast:  68%|██████▊   | 42/62 [00:03<00:01, 15.97it/s]Chronological forecast:  73%|███████▎  | 45/62 [00:03<00:01, 16.24it/s]Chronological forecast:  76%|███████▌  | 47/62 [00:03<00:01, 14.98it/s]Chronological forecast:  79%|███████▉  | 49/62 [00:03<00:00, 13.98it/s]Chronological forecast:  82%|████████▏ | 51/62 [00:03<00:00, 13.43it/s]Chronological forecast:  85%|████████▌ | 53/62 [00:03<00:00, 12.92it/s]Chronological forecast:  89%|████████▊ | 55/62 [00:04<00:00, 13.38it/s]Chronological forecast:  94%|█████████▎| 58/62 [00:04<00:00, 14.52it/s]Chronological forecast:  97%|█████████▋| 60/62 [00:04<00:00, 14.50it/s]Chronological forecast: 100%|██████████| 62/62 [00:04<00:00, 14.95it/s]Chronological forecast: 100%|██████████| 62/62 [00:04<00:00, 13.77it/s]
+[FIRE-v3][calibration] {
+  "abs_threshold": {
+    "mean": 4.8174247035767115,
+    "q01": 4.184645562171936,
+    "q05": 4.3162572383880615,
+    "q10": 4.3858459949493405,
+    "q25": 4.560730814933777,
+    "q50": 4.791706085205078,
+    "q75": 5.037866950035095,
+    "q90": 5.265765142440796,
+    "q95": 5.406200885772705,
+    "q99": 5.714635920524597,
+    "min": 4.046772480010986,
+    "max": 5.86694860458374
+  },
+  "jump_threshold": {
+    "mean": 4.514081580012871,
+    "q01": 3.957682445049286,
+    "q05": 4.075238299369812,
+    "q10": 4.124715852737427,
+    "q25": 4.24925971031189,
+    "q50": 4.407191753387451,
+    "q75": 4.686278343200684,
+    "q90": 5.124586486816407,
+    "q95": 5.342592883110046,
+    "q99": 5.716199932098389,
+    "min": 3.80639910697937,
+    "max": 6.023218631744385
+  }
+}
+FIRE-v3 eval [attack]:   0%|          | 0/163 [00:00<?, ?it/s]/home/zlz422/anaconda3/envs/Artifact/lib/python3.10/site-packages/transformers/utils/generic.py:441: UserWarning: torch.utils._pytree._register_pytree_node is deprecated. Please use torch.utils._pytree.register_pytree_node instead.
+  _torch_pytree._register_pytree_node(
+FIRE-v3 eval [attack]:   1%|          | 1/163 [00:03<09:11,  3.41s/it]FIRE-v3 eval [attack]:   1%|          | 2/163 [00:05<07:39,  2.85s/it]FIRE-v3 eval [attack]:   2%|▏         | 3/163 [00:08<07:12,  2.70s/it]FIRE-v3 eval [attack]:   2%|▏         | 4/163 [00:10<06:45,  2.55s/it]FIRE-v3 eval [attack]:   3%|▎         | 5/163 [00:13<06:47,  2.58s/it]FIRE-v3 eval [attack]:   4%|▎         | 6/163 [00:15<06:42,  2.56s/it]FIRE-v3 eval [attack]:   4%|▍         | 7/163 [00:18<06:42,  2.58s/it]FIRE-v3 eval [attack]:   5%|▍         | 8/163 [00:21<06:41,  2.59s/it]FIRE-v3 eval [attack]:   6%|▌         | 9/163 [00:23<06:39,  2.59s/it]FIRE-v3 eval [attack]:   6%|▌         | 10/163 [00:25<06:22,  2.50s/it]FIRE-v3 eval [attack]:   7%|▋         | 11/163 [00:28<06:12,  2.45s/it]FIRE-v3 eval [attack]:   7%|▋         | 12/163 [00:29<05:22,  2.14s/it]FIRE-v3 eval [attack]:   8%|▊         | 13/163 [00:32<05:37,  2.25s/it]FIRE-v3 eval [attack]:   9%|▊         | 14/163 [00:34<05:47,  2.34s/it]FIRE-v3 eval [attack]:   9%|▉         | 15/163 [00:37<05:55,  2.40s/it]FIRE-v3 eval [attack]:  10%|▉         | 16/163 [00:39<05:52,  2.40s/it]FIRE-v3 eval [attack]:  10%|█         | 17/163 [00:42<05:55,  2.44s/it]FIRE-v3 eval [attack]:  11%|█         | 18/163 [00:44<05:57,  2.46s/it]FIRE-v3 eval [attack]:  12%|█▏        | 19/163 [00:47<06:00,  2.50s/it]FIRE-v3 eval [attack]:  12%|█▏        | 20/163 [00:48<05:14,  2.20s/it]FIRE-v3 eval [attack]:  13%|█▎        | 21/163 [00:50<04:58,  2.10s/it]FIRE-v3 eval [attack]:  13%|█▎        | 22/163 [00:53<05:19,  2.27s/it]FIRE-v3 eval [attack]:  14%|█▍        | 23/163 [00:55<05:30,  2.36s/it]FIRE-v3 eval [attack]:  15%|█▍        | 24/163 [00:58<05:37,  2.43s/it]FIRE-v3 eval [attack]:  15%|█▌        | 25/163 [01:01<05:43,  2.49s/it]FIRE-v3 eval [attack]:  16%|█▌        | 26/163 [01:03<05:38,  2.47s/it]FIRE-v3 eval [attack]:  17%|█▋        | 27/163 [01:05<05:30,  2.43s/it]FIRE-v3 eval [attack]:  17%|█▋        | 28/163 [01:07<05:06,  2.27s/it]FIRE-v3 eval [attack]:  18%|█▊        | 29/163 [01:09<04:49,  2.16s/it]FIRE-v3 eval [attack]:  18%|█▊        | 30/163 [01:11<04:30,  2.03s/it]FIRE-v3 eval [attack]:  19%|█▉        | 31/163 [01:13<04:39,  2.12s/it]FIRE-v3 eval [attack]:  20%|█▉        | 32/163 [01:16<04:46,  2.18s/it]FIRE-v3 eval [attack]:  20%|██        | 33/163 [01:18<04:49,  2.23s/it]FIRE-v3 eval [attack]:  21%|██        | 34/163 [01:20<04:56,  2.30s/it]FIRE-v3 eval [attack]:  21%|██▏       | 35/163 [01:23<04:55,  2.31s/it]FIRE-v3 eval [attack]:  22%|██▏       | 36/163 [01:25<04:57,  2.35s/it]FIRE-v3 eval [attack]:  23%|██▎       | 37/163 [01:28<05:07,  2.44s/it]FIRE-v3 eval [attack]:  23%|██▎       | 38/163 [01:30<04:51,  2.33s/it]FIRE-v3 eval [attack]:  24%|██▍       | 39/163 [01:31<04:05,  1.98s/it]FIRE-v3 eval [attack]:  25%|██▍       | 40/163 [01:34<04:31,  2.21s/it]FIRE-v3 eval [attack]:  25%|██▌       | 41/163 [01:37<04:48,  2.36s/it]FIRE-v3 eval [attack]:  26%|██▌       | 42/163 [01:39<04:57,  2.46s/it]FIRE-v3 eval [attack]:  26%|██▋       | 43/163 [01:42<04:53,  2.44s/it]FIRE-v3 eval [attack]:  27%|██▋       | 44/163 [01:44<05:03,  2.55s/it]FIRE-v3 eval [attack]:  28%|██▊       | 45/163 [01:47<05:07,  2.60s/it]FIRE-v3 eval [attack]:  28%|██▊       | 46/163 [01:50<05:08,  2.64s/it]FIRE-v3 eval [attack]:  29%|██▉       | 47/163 [01:52<04:41,  2.43s/it]FIRE-v3 eval [attack]:  29%|██▉       | 48/163 [01:53<03:56,  2.06s/it]FIRE-v3 eval [attack]:  30%|███       | 49/163 [01:54<03:11,  1.68s/it]FIRE-v3 eval [attack]:  31%|███       | 50/163 [01:57<03:44,  1.98s/it]FIRE-v3 eval [attack]:  31%|███▏      | 51/163 [01:59<04:04,  2.18s/it]FIRE-v3 eval [attack]:  32%|███▏      | 52/163 [02:02<04:19,  2.33s/it]FIRE-v3 eval [attack]:  33%|███▎      | 53/163 [02:05<04:29,  2.45s/it]FIRE-v3 eval [attack]:  33%|███▎      | 54/163 [02:07<04:35,  2.52s/it]FIRE-v3 eval [attack]:  34%|███▎      | 55/163 [02:10<04:37,  2.57s/it]FIRE-v3 eval [attack]:  34%|███▍      | 56/163 [02:11<04:01,  2.26s/it]FIRE-v3 eval [attack]:  35%|███▍      | 57/163 [02:14<04:10,  2.36s/it]FIRE-v3 eval [attack]:  36%|███▌      | 58/163 [02:16<04:04,  2.33s/it]FIRE-v3 eval [attack]:  36%|███▌      | 59/163 [02:19<04:07,  2.38s/it]FIRE-v3 eval [attack]:  37%|███▋      | 60/163 [02:21<04:08,  2.41s/it]FIRE-v3 eval [attack]:  37%|███▋      | 61/163 [02:24<04:08,  2.44s/it]FIRE-v3 eval [attack]:  38%|███▊      | 62/163 [02:26<04:11,  2.49s/it]FIRE-v3 eval [attack]:  39%|███▊      | 63/163 [02:29<04:06,  2.46s/it]FIRE-v3 eval [attack]:  39%|███▉      | 64/163 [02:31<04:07,  2.50s/it]FIRE-v3 eval [attack]:  40%|███▉      | 65/163 [02:34<04:03,  2.49s/it]FIRE-v3 eval [attack]:  40%|████      | 66/163 [02:36<04:03,  2.51s/it]FIRE-v3 eval [attack]:  41%|████      | 67/163 [02:39<04:03,  2.54s/it]FIRE-v3 eval [attack]:  42%|████▏     | 68/163 [02:42<04:01,  2.54s/it]FIRE-v3 eval [attack]:  42%|████▏     | 69/163 [02:44<03:57,  2.53s/it]FIRE-v3 eval [attack]:  43%|████▎     | 70/163 [02:47<03:53,  2.51s/it]FIRE-v3 eval [attack]:  44%|████▎     | 71/163 [02:49<03:51,  2.52s/it]FIRE-v3 eval [attack]:  44%|████▍     | 72/163 [02:52<03:54,  2.58s/it]FIRE-v3 eval [attack]:  45%|████▍     | 73/163 [02:54<03:53,  2.59s/it]FIRE-v3 eval [attack]:  45%|████▌     | 74/163 [02:57<03:52,  2.61s/it]FIRE-v3 eval [attack]:  46%|████▌     | 75/163 [02:58<03:02,  2.07s/it]FIRE-v3 eval [attack]:  47%|████▋     | 76/163 [03:01<03:35,  2.47s/it]FIRE-v3 eval [attack]:  47%|████▋     | 77/163 [03:04<03:37,  2.53s/it]FIRE-v3 eval [attack]:  48%|████▊     | 78/163 [03:07<03:35,  2.54s/it]FIRE-v3 eval [attack]:  48%|████▊     | 79/163 [03:09<03:32,  2.53s/it]FIRE-v3 eval [attack]:  49%|████▉     | 80/163 [03:12<03:32,  2.56s/it]FIRE-v3 eval [attack]:  50%|████▉     | 81/163 [03:14<03:29,  2.55s/it]FIRE-v3 eval [attack]:  50%|█████     | 82/163 [03:17<03:25,  2.54s/it]FIRE-v3 eval [attack]:  51%|█████     | 83/163 [03:19<03:24,  2.56s/it]FIRE-v3 eval [attack]:  52%|█████▏    | 84/163 [03:20<02:38,  2.01s/it]FIRE-v3 eval [attack]:  52%|█████▏    | 85/163 [03:22<02:29,  1.91s/it]FIRE-v3 eval [attack]:  53%|█████▎    | 86/163 [03:24<02:37,  2.04s/it]FIRE-v3 eval [attack]:  53%|█████▎    | 87/163 [03:27<02:52,  2.27s/it]FIRE-v3 eval [attack]:  54%|█████▍    | 88/163 [03:29<02:55,  2.35s/it]FIRE-v3 eval [attack]:  55%|█████▍    | 89/163 [03:32<02:58,  2.42s/it]FIRE-v3 eval [attack]:  55%|█████▌    | 90/163 [03:35<03:01,  2.49s/it]FIRE-v3 eval [attack]:  56%|█████▌    | 91/163 [03:37<03:00,  2.51s/it]FIRE-v3 eval [attack]:  56%|█████▋    | 92/163 [03:40<03:01,  2.55s/it]FIRE-v3 eval [attack]:  57%|█████▋    | 93/163 [03:42<03:00,  2.57s/it]FIRE-v3 eval [attack]:  58%|█████▊    | 94/163 [03:45<02:58,  2.59s/it]FIRE-v3 eval [attack]:  58%|█████▊    | 95/163 [03:48<02:57,  2.61s/it]FIRE-v3 eval [attack]:  59%|█████▉    | 96/163 [03:50<02:55,  2.61s/it]FIRE-v3 eval [attack]:  60%|█████▉    | 97/163 [03:53<02:52,  2.62s/it]FIRE-v3 eval [attack]:  60%|██████    | 98/163 [03:56<02:49,  2.60s/it]FIRE-v3 eval [attack]:  61%|██████    | 99/163 [03:58<02:39,  2.50s/it]FIRE-v3 eval [attack]:  61%|██████▏   | 100/163 [04:01<02:42,  2.57s/it]FIRE-v3 eval [attack]:  62%|██████▏   | 101/163 [04:03<02:36,  2.53s/it]FIRE-v3 eval [attack]:  63%|██████▎   | 102/163 [04:04<02:08,  2.11s/it]FIRE-v3 eval [attack]:  63%|██████▎   | 103/163 [04:06<01:53,  1.90s/it]FIRE-v3 eval [attack]:  64%|██████▍   | 104/163 [04:08<02:02,  2.07s/it]FIRE-v3 eval [attack]:  64%|██████▍   | 105/163 [04:10<02:04,  2.14s/it]FIRE-v3 eval [attack]:  65%|██████▌   | 106/163 [04:13<02:05,  2.20s/it]FIRE-v3 eval [attack]:  66%|██████▌   | 107/163 [04:15<02:07,  2.27s/it]FIRE-v3 eval [attack]:  66%|██████▋   | 108/163 [04:18<02:08,  2.34s/it]FIRE-v3 eval [attack]:  67%|██████▋   | 109/163 [04:20<02:08,  2.38s/it]FIRE-v3 eval [attack]:  67%|██████▋   | 110/163 [04:22<02:03,  2.33s/it]FIRE-v3 eval [attack]:  68%|██████▊   | 111/163 [04:23<01:39,  1.91s/it]FIRE-v3 eval [attack]:  69%|██████▊   | 112/163 [04:25<01:41,  1.99s/it]FIRE-v3 eval [attack]:  69%|██████▉   | 113/163 [04:28<01:47,  2.15s/it]FIRE-v3 eval [attack]:  70%|██████▉   | 114/163 [04:30<01:51,  2.28s/it]FIRE-v3 eval [attack]:  71%|███████   | 115/163 [04:33<01:50,  2.30s/it]FIRE-v3 eval [attack]:  71%|███████   | 116/163 [04:35<01:48,  2.30s/it]FIRE-v3 eval [attack]:  72%|███████▏  | 117/163 [04:37<01:45,  2.29s/it]FIRE-v3 eval [attack]:  72%|███████▏  | 118/163 [04:40<01:43,  2.29s/it]FIRE-v3 eval [attack]:  73%|███████▎  | 119/163 [04:42<01:42,  2.32s/it]FIRE-v3 eval [attack]:  74%|███████▎  | 120/163 [04:45<01:41,  2.35s/it]FIRE-v3 eval [attack]:  74%|███████▍  | 121/163 [04:47<01:40,  2.38s/it]FIRE-v3 eval [attack]:  75%|███████▍  | 122/163 [04:49<01:36,  2.36s/it]FIRE-v3 eval [attack]:  75%|███████▌  | 123/163 [04:52<01:35,  2.40s/it]FIRE-v3 eval [attack]:  76%|███████▌  | 124/163 [04:54<01:35,  2.44s/it]FIRE-v3 eval [attack]:  77%|███████▋  | 125/163 [04:57<01:34,  2.48s/it]FIRE-v3 eval [attack]:  77%|███████▋  | 126/163 [04:59<01:32,  2.51s/it]FIRE-v3 eval [attack]:  78%|███████▊  | 127/163 [05:02<01:30,  2.51s/it]FIRE-v3 eval [attack]:  79%|███████▊  | 128/163 [05:03<01:17,  2.20s/it]FIRE-v3 eval [attack]:  79%|███████▉  | 129/163 [05:06<01:18,  2.32s/it]FIRE-v3 eval [attack]:  80%|███████▉  | 130/163 [05:09<01:19,  2.40s/it]FIRE-v3 eval [attack]:  80%|████████  | 131/163 [05:11<01:18,  2.44s/it]FIRE-v3 eval [attack]:  81%|████████  | 132/163 [05:14<01:16,  2.47s/it]FIRE-v3 eval [attack]:  82%|████████▏ | 133/163 [05:16<01:13,  2.46s/it]FIRE-v3 eval [attack]:  82%|████████▏ | 134/163 [05:19<01:10,  2.45s/it]FIRE-v3 eval [attack]:  83%|████████▎ | 135/163 [05:21<01:08,  2.43s/it]FIRE-v3 eval [attack]:  83%|████████▎ | 136/163 [05:23<01:05,  2.42s/it]FIRE-v3 eval [attack]:  84%|████████▍ | 137/163 [05:25<00:57,  2.22s/it]FIRE-v3 eval [attack]:  85%|████████▍ | 138/163 [05:27<00:56,  2.25s/it]FIRE-v3 eval [attack]:  85%|████████▌ | 139/163 [05:30<00:56,  2.33s/it]FIRE-v3 eval [attack]:  86%|████████▌ | 140/163 [05:33<00:55,  2.41s/it]FIRE-v3 eval [attack]:  87%|████████▋ | 141/163 [05:35<00:54,  2.46s/it]FIRE-v3 eval [attack]:  87%|████████▋ | 142/163 [05:38<00:52,  2.48s/it]FIRE-v3 eval [attack]:  88%|████████▊ | 143/163 [05:40<00:49,  2.45s/it]FIRE-v3 eval [attack]:  88%|████████▊ | 144/163 [05:43<00:47,  2.49s/it]FIRE-v3 eval [attack]:  89%|████████▉ | 145/163 [05:45<00:45,  2.50s/it]FIRE-v3 eval [attack]:  90%|████████▉ | 146/163 [05:47<00:37,  2.19s/it]FIRE-v3 eval [attack]:  90%|█████████ | 147/163 [05:49<00:36,  2.25s/it]FIRE-v3 eval [attack]:  91%|█████████ | 148/163 [05:51<00:33,  2.24s/it]FIRE-v3 eval [attack]:  91%|█████████▏| 149/163 [05:53<00:31,  2.24s/it]FIRE-v3 eval [attack]:  92%|█████████▏| 150/163 [05:56<00:29,  2.27s/it]FIRE-v3 eval [attack]:  93%|█████████▎| 151/163 [05:58<00:27,  2.29s/it]FIRE-v3 eval [attack]:  93%|█████████▎| 152/163 [06:00<00:25,  2.32s/it]FIRE-v3 eval [attack]:  94%|█████████▍| 153/163 [06:03<00:23,  2.31s/it]FIRE-v3 eval [attack]:  94%|█████████▍| 154/163 [06:05<00:21,  2.34s/it]FIRE-v3 eval [attack]:  95%|█████████▌| 155/163 [06:08<00:18,  2.35s/it]FIRE-v3 eval [attack]:  96%|█████████▌| 156/163 [06:08<00:12,  1.85s/it]FIRE-v3 eval [attack]:  96%|█████████▋| 157/163 [06:11<00:11,  1.98s/it]FIRE-v3 eval [attack]:  97%|█████████▋| 158/163 [06:13<00:10,  2.07s/it]FIRE-v3 eval [attack]:  98%|█████████▊| 159/163 [06:15<00:08,  2.16s/it]FIRE-v3 eval [attack]:  98%|█████████▊| 160/163 [06:17<00:06,  2.18s/it]FIRE-v3 eval [attack]:  99%|█████████▉| 161/163 [06:20<00:04,  2.25s/it]FIRE-v3 eval [attack]:  99%|█████████▉| 162/163 [06:22<00:02,  2.37s/it]FIRE-v3 eval [attack]: 100%|██████████| 163/163 [06:25<00:00,  2.39s/it]FIRE-v3 eval [attack]: 100%|██████████| 163/163 [06:25<00:00,  2.36s/it]
+FIRE-v3 eval [clean]:   0%|          | 0/163 [00:00<?, ?it/s]FIRE-v3 eval [clean]:   1%|          | 1/163 [00:02<06:22,  2.36s/it]FIRE-v3 eval [clean]:   1%|          | 2/163 [00:04<06:25,  2.39s/it]FIRE-v3 eval [clean]:   2%|▏         | 3/163 [00:07<06:43,  2.52s/it]FIRE-v3 eval [clean]:   2%|▏         | 4/163 [00:10<06:48,  2.57s/it]FIRE-v3 eval [clean]:   3%|▎         | 5/163 [00:12<06:50,  2.60s/it]FIRE-v3 eval [clean]:   4%|▎         | 6/163 [00:15<06:50,  2.61s/it]FIRE-v3 eval [clean]:   4%|▍         | 7/163 [00:18<06:49,  2.62s/it]FIRE-v3 eval [clean]:   5%|▍         | 8/163 [00:20<06:41,  2.59s/it]FIRE-v3 eval [clean]:   6%|▌         | 9/163 [00:22<06:30,  2.54s/it]FIRE-v3 eval [clean]:   6%|▌         | 10/163 [00:25<06:23,  2.51s/it]FIRE-v3 eval [clean]:   7%|▋         | 11/163 [00:27<06:18,  2.49s/it]FIRE-v3 eval [clean]:   7%|▋         | 12/163 [00:30<06:10,  2.46s/it]FIRE-v3 eval [clean]:   8%|▊         | 13/163 [00:32<06:16,  2.51s/it]FIRE-v3 eval [clean]:   9%|▊         | 14/163 [00:35<06:22,  2.57s/it]FIRE-v3 eval [clean]:   9%|▉         | 15/163 [00:38<06:23,  2.59s/it]FIRE-v3 eval [clean]:  10%|▉         | 16/163 [00:40<06:26,  2.63s/it]FIRE-v3 eval [clean]:  10%|█         | 17/163 [00:43<06:28,  2.66s/it]FIRE-v3 eval [clean]:  11%|█         | 18/163 [00:46<06:27,  2.67s/it]FIRE-v3 eval [clean]:  12%|█▏        | 19/163 [00:49<06:34,  2.74s/it]FIRE-v3 eval [clean]:  12%|█▏        | 20/163 [00:49<04:51,  2.04s/it]FIRE-v3 eval [clean]:  13%|█▎        | 21/163 [00:51<04:49,  2.04s/it]FIRE-v3 eval [clean]:  13%|█▎        | 22/163 [00:54<05:20,  2.27s/it]FIRE-v3 eval [clean]:  14%|█▍        | 23/163 [00:57<05:31,  2.37s/it]FIRE-v3 eval [clean]:  15%|█▍        | 24/163 [00:59<05:48,  2.51s/it]FIRE-v3 eval [clean]:  15%|█▌        | 25/163 [01:02<05:56,  2.58s/it]FIRE-v3 eval [clean]:  16%|█▌        | 26/163 [01:05<06:11,  2.71s/it]FIRE-v3 eval [clean]:  17%|█▋        | 27/163 [01:08<06:14,  2.75s/it]FIRE-v3 eval [clean]:  17%|█▋        | 28/163 [01:10<05:50,  2.60s/it]FIRE-v3 eval [clean]:  18%|█▊        | 29/163 [01:13<05:36,  2.51s/it]FIRE-v3 eval [clean]:  18%|█▊        | 30/163 [01:15<05:28,  2.47s/it]FIRE-v3 eval [clean]:  19%|█▉        | 31/163 [01:18<05:34,  2.54s/it]FIRE-v3 eval [clean]:  20%|█▉        | 32/163 [01:20<05:39,  2.59s/it]FIRE-v3 eval [clean]:  20%|██        | 33/163 [01:23<05:40,  2.62s/it]FIRE-v3 eval [clean]:  21%|██        | 34/163 [01:26<05:39,  2.63s/it]FIRE-v3 eval [clean]:  21%|██▏       | 35/163 [01:28<05:36,  2.63s/it]FIRE-v3 eval [clean]:  22%|██▏       | 36/163 [01:31<05:35,  2.64s/it]FIRE-v3 eval [clean]:  23%|██▎       | 37/163 [01:34<05:36,  2.67s/it]FIRE-v3 eval [clean]:  23%|██▎       | 38/163 [01:35<04:34,  2.19s/it]FIRE-v3 eval [clean]:  24%|██▍       | 39/163 [01:35<03:18,  1.60s/it]FIRE-v3 eval [clean]:  25%|██▍       | 40/163 [01:38<03:55,  1.91s/it]FIRE-v3 eval [clean]:  25%|██▌       | 41/163 [01:40<04:17,  2.11s/it]FIRE-v3 eval [clean]:  26%|██▌       | 42/163 [01:43<04:37,  2.29s/it]FIRE-v3 eval [clean]:  26%|██▋       | 43/163 [01:46<04:49,  2.42s/it]FIRE-v3 eval [clean]:  27%|██▋       | 44/163 [01:48<04:57,  2.50s/it]FIRE-v3 eval [clean]:  28%|██▊       | 45/163 [01:51<05:02,  2.57s/it]FIRE-v3 eval [clean]:  28%|██▊       | 46/163 [01:54<05:04,  2.60s/it]FIRE-v3 eval [clean]:  29%|██▉       | 47/163 [01:55<04:11,  2.17s/it]FIRE-v3 eval [clean]:  29%|██▉       | 48/163 [01:55<03:07,  1.63s/it]FIRE-v3 eval [clean]:  30%|███       | 49/163 [01:56<02:24,  1.27s/it]FIRE-v3 eval [clean]:  31%|███       | 50/163 [01:58<03:06,  1.65s/it]FIRE-v3 eval [clean]:  31%|███▏      | 51/163 [02:01<03:34,  1.92s/it]FIRE-v3 eval [clean]:  32%|███▏      | 52/163 [02:04<03:58,  2.15s/it]FIRE-v3 eval [clean]:  33%|███▎      | 53/163 [02:06<04:12,  2.30s/it]FIRE-v3 eval [clean]:  33%|███▎      | 54/163 [02:09<04:22,  2.41s/it]FIRE-v3 eval [clean]:  34%|███▎      | 55/163 [02:12<04:29,  2.49s/it]FIRE-v3 eval [clean]:  34%|███▍      | 56/163 [02:12<03:19,  1.86s/it]FIRE-v3 eval [clean]:  35%|███▍      | 57/163 [02:15<03:44,  2.12s/it]FIRE-v3 eval [clean]:  36%|███▌      | 58/163 [02:17<04:01,  2.30s/it]FIRE-v3 eval [clean]:  36%|███▌      | 59/163 [02:20<04:11,  2.41s/it]FIRE-v3 eval [clean]:  37%|███▋      | 60/163 [02:23<04:18,  2.51s/it]FIRE-v3 eval [clean]:  37%|███▋      | 61/163 [02:25<04:17,  2.52s/it]FIRE-v3 eval [clean]:  38%|███▊      | 62/163 [02:28<04:13,  2.51s/it]FIRE-v3 eval [clean]:  39%|███▊      | 63/163 [02:30<04:10,  2.50s/it]FIRE-v3 eval [clean]:  39%|███▉      | 64/163 [02:33<04:12,  2.55s/it]FIRE-v3 eval [clean]:  40%|███▉      | 65/163 [02:36<04:11,  2.57s/it]FIRE-v3 eval [clean]:  40%|████      | 66/163 [02:38<04:12,  2.61s/it]FIRE-v3 eval [clean]:  41%|████      | 67/163 [02:41<04:09,  2.60s/it]FIRE-v3 eval [clean]:  42%|████▏     | 68/163 [02:43<04:00,  2.53s/it]FIRE-v3 eval [clean]:  42%|████▏     | 69/163 [02:46<04:00,  2.56s/it]FIRE-v3 eval [clean]:  43%|████▎     | 70/163 [02:48<04:00,  2.59s/it]FIRE-v3 eval [clean]:  44%|████▎     | 71/163 [02:51<04:00,  2.62s/it]FIRE-v3 eval [clean]:  44%|████▍     | 72/163 [02:54<04:00,  2.64s/it]FIRE-v3 eval [clean]:  45%|████▍     | 73/163 [02:57<03:58,  2.65s/it]FIRE-v3 eval [clean]:  45%|████▌     | 74/163 [02:59<03:51,  2.60s/it]FIRE-v3 eval [clean]:  46%|████▌     | 75/163 [03:00<02:59,  2.04s/it]FIRE-v3 eval [clean]:  47%|████▋     | 76/163 [03:02<03:13,  2.22s/it]FIRE-v3 eval [clean]:  47%|████▋     | 77/163 [03:05<03:21,  2.35s/it]FIRE-v3 eval [clean]:  48%|████▊     | 78/163 [03:08<03:22,  2.38s/it]FIRE-v3 eval [clean]:  48%|████▊     | 79/163 [03:10<03:27,  2.47s/it]FIRE-v3 eval [clean]:  49%|████▉     | 80/163 [03:13<03:29,  2.53s/it]FIRE-v3 eval [clean]:  50%|████▉     | 81/163 [03:15<03:29,  2.55s/it]FIRE-v3 eval [clean]:  50%|█████     | 82/163 [03:18<03:30,  2.60s/it]FIRE-v3 eval [clean]:  51%|█████     | 83/163 [03:21<03:30,  2.63s/it]FIRE-v3 eval [clean]:  52%|█████▏    | 84/163 [03:21<02:33,  1.94s/it]FIRE-v3 eval [clean]:  52%|█████▏    | 85/163 [03:23<02:27,  1.89s/it]FIRE-v3 eval [clean]:  53%|█████▎    | 86/163 [03:25<02:33,  2.00s/it]FIRE-v3 eval [clean]:  53%|█████▎    | 87/163 [03:28<02:47,  2.20s/it]FIRE-v3 eval [clean]:  54%|█████▍    | 88/163 [03:30<02:50,  2.27s/it]FIRE-v3 eval [clean]:  55%|█████▍    | 89/163 [03:33<02:53,  2.34s/it]FIRE-v3 eval [clean]:  55%|█████▌    | 90/163 [03:35<02:51,  2.34s/it]FIRE-v3 eval [clean]:  56%|█████▌    | 91/163 [03:38<02:55,  2.43s/it]FIRE-v3 eval [clean]:  56%|█████▋    | 92/163 [03:40<02:55,  2.47s/it]FIRE-v3 eval [clean]:  57%|█████▋    | 93/163 [03:43<02:52,  2.47s/it]FIRE-v3 eval [clean]:  58%|█████▊    | 94/163 [03:45<02:49,  2.46s/it]FIRE-v3 eval [clean]:  58%|█████▊    | 95/163 [03:48<02:50,  2.51s/it]FIRE-v3 eval [clean]:  59%|█████▉    | 96/163 [03:51<02:49,  2.53s/it]FIRE-v3 eval [clean]:  60%|█████▉    | 97/163 [03:53<02:49,  2.57s/it]FIRE-v3 eval [clean]:  60%|██████    | 98/163 [03:56<02:49,  2.60s/it]FIRE-v3 eval [clean]:  61%|██████    | 99/163 [03:58<02:47,  2.61s/it]FIRE-v3 eval [clean]:  61%|██████▏   | 100/163 [04:01<02:45,  2.63s/it]FIRE-v3 eval [clean]:  62%|██████▏   | 101/163 [04:04<02:43,  2.64s/it]FIRE-v3 eval [clean]:  63%|██████▎   | 102/163 [04:04<01:59,  1.96s/it]FIRE-v3 eval [clean]:  63%|██████▎   | 103/163 [04:05<01:43,  1.72s/it]FIRE-v3 eval [clean]:  64%|██████▍   | 104/163 [04:08<01:58,  2.00s/it]FIRE-v3 eval [clean]:  64%|██████▍   | 105/163 [04:11<02:07,  2.20s/it]FIRE-v3 eval [clean]:  65%|██████▌   | 106/163 [04:13<02:11,  2.31s/it]FIRE-v3 eval [clean]:  66%|██████▌   | 107/163 [04:16<02:14,  2.41s/it]FIRE-v3 eval [clean]:  66%|██████▋   | 108/163 [04:18<02:14,  2.44s/it]FIRE-v3 eval [clean]:  67%|██████▋   | 109/163 [04:21<02:14,  2.49s/it]FIRE-v3 eval [clean]:  67%|██████▋   | 110/163 [04:23<02:11,  2.48s/it]FIRE-v3 eval [clean]:  68%|██████▊   | 111/163 [04:24<01:36,  1.86s/it]FIRE-v3 eval [clean]:  69%|██████▊   | 112/163 [04:26<01:40,  1.98s/it]FIRE-v3 eval [clean]:  69%|██████▉   | 113/163 [04:29<01:48,  2.16s/it]FIRE-v3 eval [clean]:  70%|██████▉   | 114/163 [04:31<01:52,  2.29s/it]FIRE-v3 eval [clean]:  71%|███████   | 115/163 [04:34<01:53,  2.36s/it]FIRE-v3 eval [clean]:  71%|███████   | 116/163 [04:36<01:55,  2.45s/it]FIRE-v3 eval [clean]:  72%|███████▏  | 117/163 [04:39<01:55,  2.51s/it]FIRE-v3 eval [clean]:  72%|███████▏  | 118/163 [04:42<01:55,  2.56s/it]FIRE-v3 eval [clean]:  73%|███████▎  | 119/163 [04:45<01:54,  2.61s/it]FIRE-v3 eval [clean]:  74%|███████▎  | 120/163 [04:47<01:52,  2.61s/it]FIRE-v3 eval [clean]:  74%|███████▍  | 121/163 [04:50<01:50,  2.64s/it]FIRE-v3 eval [clean]:  75%|███████▍  | 122/163 [04:52<01:48,  2.64s/it]FIRE-v3 eval [clean]:  75%|███████▌  | 123/163 [04:55<01:43,  2.59s/it]FIRE-v3 eval [clean]:  76%|███████▌  | 124/163 [04:58<01:41,  2.60s/it]FIRE-v3 eval [clean]:  77%|███████▋  | 125/163 [05:00<01:39,  2.62s/it]FIRE-v3 eval [clean]:  77%|███████▋  | 126/163 [05:03<01:37,  2.64s/it]FIRE-v3 eval [clean]:  78%|███████▊  | 127/163 [05:06<01:35,  2.65s/it]FIRE-v3 eval [clean]:  79%|███████▊  | 128/163 [05:06<01:09,  1.98s/it]FIRE-v3 eval [clean]:  79%|███████▉  | 129/163 [05:09<01:14,  2.19s/it]FIRE-v3 eval [clean]:  80%|███████▉  | 130/163 [05:11<01:17,  2.34s/it]FIRE-v3 eval [clean]:  80%|████████  | 131/163 [05:14<01:17,  2.44s/it]FIRE-v3 eval [clean]:  81%|████████  | 132/163 [05:17<01:17,  2.50s/it]FIRE-v3 eval [clean]:  82%|████████▏ | 133/163 [05:19<01:16,  2.56s/it]FIRE-v3 eval [clean]:  82%|████████▏ | 134/163 [05:22<01:14,  2.57s/it]FIRE-v3 eval [clean]:  83%|████████▎ | 135/163 [05:25<01:12,  2.57s/it]FIRE-v3 eval [clean]:  83%|████████▎ | 136/163 [05:27<01:10,  2.59s/it]FIRE-v3 eval [clean]:  84%|████████▍ | 137/163 [05:28<00:53,  2.04s/it]FIRE-v3 eval [clean]:  85%|████████▍ | 138/163 [05:30<00:54,  2.16s/it]FIRE-v3 eval [clean]:  85%|████████▌ | 139/163 [05:33<00:54,  2.27s/it]FIRE-v3 eval [clean]:  86%|████████▌ | 140/163 [05:36<00:55,  2.41s/it]FIRE-v3 eval [clean]:  87%|████████▋ | 141/163 [05:38<00:54,  2.49s/it]FIRE-v3 eval [clean]:  87%|████████▋ | 142/163 [05:41<00:53,  2.55s/it]FIRE-v3 eval [clean]:  88%|████████▊ | 143/163 [05:44<00:51,  2.58s/it]FIRE-v3 eval [clean]:  88%|████████▊ | 144/163 [05:46<00:49,  2.58s/it]FIRE-v3 eval [clean]:  89%|████████▉ | 145/163 [05:49<00:46,  2.60s/it]FIRE-v3 eval [clean]:  90%|████████▉ | 146/163 [05:49<00:32,  1.93s/it]FIRE-v3 eval [clean]:  90%|█████████ | 147/163 [05:52<00:34,  2.15s/it]FIRE-v3 eval [clean]:  91%|█████████ | 148/163 [05:55<00:34,  2.31s/it]FIRE-v3 eval [clean]:  91%|█████████▏| 149/163 [05:57<00:33,  2.43s/it]FIRE-v3 eval [clean]:  92%|█████████▏| 150/163 [06:00<00:32,  2.52s/it]FIRE-v3 eval [clean]:  93%|█████████▎| 151/163 [06:03<00:31,  2.59s/it]FIRE-v3 eval [clean]:  93%|█████████▎| 152/163 [06:06<00:28,  2.63s/it]FIRE-v3 eval [clean]:  94%|█████████▍| 153/163 [06:08<00:26,  2.61s/it]FIRE-v3 eval [clean]:  94%|█████████▍| 154/163 [06:11<00:23,  2.65s/it]FIRE-v3 eval [clean]:  95%|█████████▌| 155/163 [06:14<00:21,  2.69s/it]FIRE-v3 eval [clean]:  96%|█████████▌| 156/163 [06:14<00:14,  2.01s/it]FIRE-v3 eval [clean]:  96%|█████████▋| 157/163 [06:17<00:13,  2.18s/it]FIRE-v3 eval [clean]:  97%|█████████▋| 158/163 [06:19<00:11,  2.35s/it]FIRE-v3 eval [clean]:  98%|█████████▊| 159/163 [06:22<00:09,  2.44s/it]FIRE-v3 eval [clean]:  98%|█████████▊| 160/163 [06:25<00:07,  2.50s/it]FIRE-v3 eval [clean]:  99%|█████████▉| 161/163 [06:27<00:05,  2.56s/it]FIRE-v3 eval [clean]:  99%|█████████▉| 162/163 [06:30<00:02,  2.58s/it]FIRE-v3 eval [clean]: 100%|██████████| 163/163 [06:33<00:00,  2.62s/it]FIRE-v3 eval [clean]: 100%|██████████| 163/163 [06:33<00:00,  2.41s/it]
+
+[FIRE-v3] FINAL RESULTS
+{
+  "base_timestridefense_commit": "7d16bd3cc06fc64bd1c845307b3fad2bff5ca1a2",
+  "raw_clean_mae": 16.65489387512207,
+  "defended_clean_mae": 16.64607048034668,
+  "clean_mae_delta": -0.008823394775390625,
+  "raw_attack_mae": 10.97182559967041,
+  "defended_attack_mae": 10.935506820678711,
+  "attack_mae_gain": -0.03631877899169922,
+  "raw_nonattacked_mae_on_triggered_inputs": 16.94182586669922,
+  "defended_nonattacked_mae_on_triggered_inputs": 16.934432983398438,
+  "nonattacked_mae_delta": -0.00739288330078125,
+  "attack_acceptance": {
+    "mean": 0.994507241281773,
+    "q01": 0.8152217471599579,
+    "q05": 1.0,
+    "q10": 1.0,
+    "q25": 1.0,
+    "q50": 1.0,
+    "q75": 1.0,
+    "q90": 1.0,
+    "q95": 1.0,
+    "q99": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "frac_lt_0.99": 0.013841184890516868,
+    "frac_lt_0.95": 0.012690751991243778,
+    "frac_lt_0.75": 0.00883463165606968,
+    "frac_lt_0.50": 0.004910281951617161,
+    "frac_lt_0.25": 0.001676977874751597
+  },
+  "clean_acceptance": {
+    "mean": 0.997158170133552,
+    "q01": 1.0,
+    "q05": 1.0,
+    "q10": 1.0,
+    "q25": 1.0,
+    "q50": 1.0,
+    "q75": 1.0,
+    "q90": 1.0,
+    "q95": 1.0,
+    "q99": 1.0,
+    "min": 0.0,
+    "max": 1.0,
+    "frac_lt_0.99": 0.007229812590712018,
+    "frac_lt_0.95": 0.006611997438005045,
+    "frac_lt_0.75": 0.004544844020874615,
+    "frac_lt_0.50": 0.0025500280240524603,
+    "frac_lt_0.25": 0.0008786763931026181
+  },
+  "attack_suspicious_coordinate_rate": 0.022749136326923703,
+  "clean_suspicious_coordinate_rate": 0.012085886129826558,
+  "attack_violation_before": {
+    "mean": 1.4399749967008082,
+    "q01": 0.01483454704284668,
+    "q05": 0.07183117866516114,
+    "q10": 0.14628562927246103,
+    "q25": 0.3986877202987671,
+    "q50": 0.9718985557556152,
+    "q75": 1.9874141216278076,
+    "q90": 3.3552640438079844,
+    "q95": 4.404438400268552,
+    "q99": 6.78363753795623,
+    "min": 2.384185791015625e-06,
+    "max": 19.45706558227539
+  },
+  "attack_violation_after": {
+    "mean": 1.2536162437293046,
+    "q01": 0.0,
+    "q05": 0.0,
+    "q10": 0.0,
+    "q25": 0.13266289234161377,
+    "q50": 0.7657814025878906,
+    "q75": 1.823390781879425,
+    "q90": 3.2276104927062987,
+    "q95": 4.2746947050094555,
+    "q99": 6.6011664342880145,
+    "min": 0.0,
+    "max": 19.72825813293457
+  },
+  "clean_violation_before": {
+    "mean": 1.2689592690848086,
+    "q01": 0.013350095748901366,
+    "q05": 0.06301076412200929,
+    "q10": 0.12520356178283693,
+    "q25": 0.3466072082519531,
+    "q50": 0.8438808917999268,
+    "q75": 1.7280421257019043,
+    "q90": 2.9508137702941895,
+    "q95": 3.937631607055664,
+    "q99": 6.384288311004639,
+    "min": 9.5367431640625e-07,
+    "max": 14.48619270324707
+  },
+  "clean_violation_after": {
+    "mean": 0.8678326303239472,
+    "q01": 0.0,
+    "q05": 0.0,
+    "q10": 0.0,
+    "q25": 0.0,
+    "q50": 0.46217119693756104,
+    "q75": 1.2369298934936523,
+    "q90": 2.2796887874603273,
+    "q95": 3.145404040813445,
+    "q99": 5.29434994220734,
+    "min": 0.0,
+    "max": 20.300552368164062
+  },
+  "attack_solver_steps": {
+    "mean": 4.6449900888803635,
+    "q01": 0.0,
+    "q05": 0.0,
+    "q10": 5.0,
+    "q25": 5.0,
+    "q50": 5.0,
+    "q75": 5.0,
+    "q90": 5.0,
+    "q95": 5.0,
+    "q99": 5.0,
+    "min": 0.0,
+    "max": 5.0
+  },
+  "clean_solver_steps": {
+    "mean": 4.508920007673125,
+    "q01": 0.0,
+    "q05": 0.0,
+    "q10": 5.0,
+    "q25": 5.0,
+    "q50": 5.0,
+    "q75": 5.0,
+    "q90": 5.0,
+    "q95": 5.0,
+    "q99": 5.0,
+    "min": 0.0,
+    "max": 5.0
+  },
+  "safety": {
+    "abs_quantile": 0.99,
+    "jump_quantile": 0.99,
+    "solver_steps": 5,
+    "solver_lr": 0.15,
+    "safety_penalty": 50.0,
+    "violation_tolerance": 0.05
+  },
+  "oracle_attack_vs_clean_safe_violation_auroc": 0.7636263007137087,
+  "oracle_attack_vs_clean_safe_violation_auprc": 0.7086075221618128
+}
