@@ -166,6 +166,42 @@ Validation erase loss decreased from `1.791208` to `1.100052`; the full per-epoc
 train/validation loss, keep loss, mean violation, and violation rate are stored
 in `results/backtime/pare/repair_training_history.json`.
 
+### FOTR first pass
+
+Run completed at `2026-12-11 00:54:47 CST` with exit code 0. Existing BackTime
+artifacts and the frozen poisoned victim were reused. All three packaged FOTR
+core tests passed before the experiment.
+
+| Metric | Value |
+|---|---:|
+| Raw clean MAE | 16.654894 |
+| Defended clean MAE | 16.695229 |
+| Clean MAE delta | +0.040335 |
+| Raw attack MAE | 10.971826 |
+| Defended attack MAE | 12.142217 |
+| Attack MAE gain | +1.170391 |
+| Raw non-attacked MAE on triggered inputs | 16.941826 |
+| Defended non-attacked MAE on triggered inputs | 16.986633 |
+| Non-attacked MAE delta | +0.044807 |
+| Sample attack-vs-clean AUROC / AUPRC | 0.673100 / 0.586172 |
+| Mean-score attacked-channel AUROC / AUPRC | 0.987154 / 0.967120 |
+| Median-score attacked-channel AUROC / AUPRC | 0.588785 / 0.423380 |
+| Precision at number of attacked channels | 0.943925 |
+
+Attack takeover score mean was `0.151271`, compared with clean mean `0.048725`.
+Mean removed takeover magnitude was `0.520080` on attack and `0.165064` on
+clean. The result satisfies the supplied first-pass decision rule: attack MAE
+rises materially while clean and non-attacked MAE change little, and channel
+localization is strong under the mean takeover score.
+
+The numerical solver used all configured 40 iterations for every batch. Final
+delta had mean `0.030836`, median `0.028904`, q95 `0.053825`, and max `0.179407`.
+This does not invalidate the observed first-pass result, but solver convergence
+must be audited before treating the configuration as final.
+
+Small artifacts are under `results/backtime/fotr/`; full attack and clean
+diagnostic NPZ files are v0.6.0 release assets.
+
 ### FoRC
 
 | Stage | Clean MAE | Attack MAE |
