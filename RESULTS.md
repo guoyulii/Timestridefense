@@ -61,6 +61,38 @@ random baselines (0.05, 0.10, 0.20, 0.30), satisfying the supplied decision rule
 for continuing to investigate a channel-resolved FIRE-v2 gate. Full statistics
 are in `results/backtime/fire/channel_alignment/channel_alignment_summary.json`.
 
+### FIRE-v2 first pass
+
+Run completed at `2026-12-10 22:34:43 CST` with exit code 0. The existing frozen
+poisoned victim was reused; BackTime and victim training were not rerun.
+
+| Metric | Value |
+|---|---:|
+| Raw clean MAE | 16.654894 |
+| Defended clean MAE | 16.653681 |
+| Clean MAE delta | -0.001213 |
+| Raw attack MAE | 10.971826 |
+| Defended attack MAE | 10.975164 |
+| Attack MAE gain | +0.003339 |
+| Raw non-attacked MAE on triggered inputs | 16.941826 |
+| Defended non-attacked MAE on triggered inputs | 16.940256 |
+| Non-attacked MAE delta | -0.001570 |
+| Mean attack gate | 0.997462 |
+| Mean clean gate | 0.997964 |
+| Attack gate fraction below 0.95 | 0.001931 |
+| Clean gate fraction below 0.95 | 0.000483 |
+
+The desired attack-MAE direction is positive, and clean/non-attacked behavior is
+preserved, but the effect is negligible. The learned gate converged toward near
+total acceptance: training gate mean increased from `0.971901` at epoch 1 to
+`0.997776` at epoch 12. Final learned parameters were `beta=6.437629`,
+`w_z=0.082121`, `w_a=0.155092`, and `w_za=0.024171`. Per the supplied failure
+interpretation, this is an intervention-too-weak result and must not be claimed
+as successful mitigation.
+
+All small artifacts and the full run log are under `results/backtime/fire_v2/`;
+the two large per-sample diagnostic arrays are v0.3.0 release assets.
+
 ### FoRC
 
 | Stage | Clean MAE | Attack MAE |

@@ -1,0 +1,6 @@
+{
+  "n_bins": 64,
+  "min_bin_count": 64,
+  "calibration_fpr": 0.001,
+  "scale_floor_ratio": 0.1
+}
