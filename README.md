@@ -31,6 +31,12 @@ The detector showed separation (`oracle AUROC = 0.777272`), while intervention
 was too weak to disrupt the backdoor. FoRC likewise did not mitigate this run.
 See [RESULTS.md](RESULTS.md) for full details and an explicit interpretation.
 
+The follow-up channel-alignment diagnostic found meaningful positive alignment
+between deployable channel max-Z and the actual trigger-induced forecast
+displacement (median per-sample Spearman `0.435799`; mean top-10% overlap
+`0.358969`). This supports investigating a channel-resolved FIRE-v2 gate, but is
+diagnostic evidence only and is not a new mitigation result.
+
 ## Reproduction
 
 1. Clone and set up the official TimeGuard or TDBA repository.
@@ -52,6 +58,10 @@ attack FIRE diagnostic NPZ files are therefore attached to the
 Their hashes are recorded in [ARTIFACTS.sha256](ARTIFACTS.sha256); searchable
 distribution summaries remain in Git under
 `results/backtime/fire/diagnostic_summary.json`.
+
+The channel-alignment arrays and full transition tensors are attached to the
+[v0.2.0 release](https://github.com/guoyulii/Timestridefense/releases/tag/v0.2.0).
+The report, full summary JSON, calibration, and run log remain directly in Git.
 
 ## Status
 

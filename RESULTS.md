@@ -30,6 +30,37 @@ post-first-pass weak-intervention/debugging regime; no tuned result is reported.
 Detailed results, calibration, logs, and summaries are under
 `results/backtime/fire/`. Full per-sample diagnostics are release assets.
 
+### FIRE channel-alignment diagnostic
+
+This follow-up is a mechanism diagnostic only. It does not tune FIRE or claim a
+new defense result. It evaluates whether deployable channel-resolved FIRE scores
+align with the actual victim-output displacement caused by the trigger.
+
+| Metric | Value |
+|---|---:|
+| Sample attack-vs-clean AUROC / AUPRC using channel max-Z | 0.770504 / 0.708167 |
+| Max-Z vs pattern effect, per-sample Pearson mean / median | 0.488805 / 0.551073 |
+| Max-Z vs pattern effect, per-sample Spearman mean / median | 0.384771 / 0.435799 |
+| Final-Z vs pattern effect, per-sample Pearson mean / median | 0.452924 / 0.496724 |
+| Final-Z vs pattern effect, per-sample Spearman mean / median | 0.393690 / 0.436675 |
+| Top-5% overlap, mean / median | 0.252712 / 0.222222 |
+| Top-10% overlap, mean / median | 0.358969 / 0.388889 |
+| Top-20% overlap, mean / median | 0.496760 / 0.527778 |
+| Top-30% overlap, mean / median | 0.607276 / 0.616822 |
+| Mean channel max-Z vs attacked-channel mask AUROC / AUPRC | 1.0 / 1.0 |
+| Precision at number of attacked channels, mean / median | 0.604691 / 0.616822 |
+| Mean attack effect sanity-check AUROC / AUPRC | 1.0 / 1.0 |
+
+Oracle-only `z_delta = Z_attack - Z_clean` showed Pearson mean/median
+`0.677694 / 0.743539`, Spearman mean/median `0.493660 / 0.545959`, and mean
+top-5/10/20/30% overlaps `0.301650 / 0.441450 / 0.655831 / 0.803900`.
+It is not a deployable defense signal.
+
+The deployable max-Z association is positive and its top-k overlap is above the
+random baselines (0.05, 0.10, 0.20, 0.30), satisfying the supplied decision rule
+for continuing to investigate a channel-resolved FIRE-v2 gate. Full statistics
+are in `results/backtime/fire/channel_alignment/channel_alignment_summary.json`.
+
 ### FoRC
 
 | Stage | Clean MAE | Attack MAE |
