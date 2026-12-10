@@ -1,0 +1,24 @@
+[FIRE] device: cuda
+[FIRE] Loading victim checkpoint: outputs/fire/PEMS03_backtime_FEDformer_1212/victim_poisoned.pth
+[FIRE] Calibrating innovation-revision envelope...
+Chronological forecast:   0%|          | 0/62 [00:00<?, ?it/s]Chronological forecast:   2%|▏         | 1/62 [00:00<00:21,  2.79it/s]Chronological forecast:   3%|▎         | 2/62 [00:00<00:13,  4.61it/s]Chronological forecast:   5%|▍         | 3/62 [00:00<00:09,  5.95it/s]Chronological forecast:   6%|▋         | 4/62 [00:00<00:08,  6.96it/s]Chronological forecast:   8%|▊         | 5/62 [00:00<00:07,  7.63it/s]Chronological forecast:  11%|█▏        | 7/62 [00:01<00:06,  8.54it/s]Chronological forecast:  13%|█▎        | 8/62 [00:01<00:06,  8.75it/s]Chronological forecast:  15%|█▍        | 9/62 [00:01<00:06,  8.81it/s]Chronological forecast:  16%|█▌        | 10/62 [00:01<00:05,  8.88it/s]Chronological forecast:  19%|█▉        | 12/62 [00:01<00:05,  9.25it/s]Chronological forecast:  23%|██▎       | 14/62 [00:01<00:05,  9.44it/s]Chronological forecast:  26%|██▌       | 16/62 [00:01<00:04,  9.39it/s]Chronological forecast:  29%|██▉       | 18/62 [00:02<00:04,  9.42it/s]Chronological forecast:  31%|███       | 19/62 [00:02<00:04,  9.37it/s]Chronological forecast:  32%|███▏      | 20/62 [00:02<00:04,  9.21it/s]Chronological forecast:  34%|███▍      | 21/62 [00:02<00:04,  8.99it/s]Chronological forecast:  37%|███▋      | 23/62 [00:02<00:04,  9.11it/s]Chronological forecast:  40%|████      | 25/62 [00:02<00:03,  9.34it/s]Chronological forecast:  44%|████▎     | 27/62 [00:03<00:03,  9.60it/s]Chronological forecast:  45%|████▌     | 28/62 [00:03<00:03,  9.56it/s]Chronological forecast:  47%|████▋     | 29/62 [00:03<00:03,  9.52it/s]Chronological forecast:  48%|████▊     | 30/62 [00:03<00:03,  9.38it/s]Chronological forecast:  50%|█████     | 31/62 [00:03<00:03,  9.25it/s]Chronological forecast:  52%|█████▏    | 32/62 [00:03<00:03,  9.13it/s]Chronological forecast:  55%|█████▍    | 34/62 [00:03<00:02,  9.46it/s]Chronological forecast:  58%|█████▊    | 36/62 [00:04<00:02,  9.69it/s]Chronological forecast:  61%|██████▏   | 38/62 [00:04<00:02,  9.82it/s]Chronological forecast:  65%|██████▍   | 40/62 [00:04<00:02,  9.90it/s]Chronological forecast:  68%|██████▊   | 42/62 [00:04<00:02, 10.00it/s]Chronological forecast:  71%|███████   | 44/62 [00:04<00:01,  9.95it/s]Chronological forecast:  74%|███████▍  | 46/62 [00:05<00:01,  9.92it/s]Chronological forecast:  77%|███████▋  | 48/62 [00:05<00:01,  9.80it/s]Chronological forecast:  81%|████████  | 50/62 [00:05<00:01,  9.79it/s]Chronological forecast:  84%|████████▍ | 52/62 [00:05<00:01,  9.72it/s]Chronological forecast:  87%|████████▋ | 54/62 [00:05<00:00,  9.69it/s]Chronological forecast:  90%|█████████ | 56/62 [00:06<00:00,  9.72it/s]Chronological forecast:  94%|█████████▎| 58/62 [00:06<00:00,  9.77it/s]Chronological forecast:  97%|█████████▋| 60/62 [00:06<00:00,  9.75it/s]Chronological forecast: 100%|██████████| 62/62 [00:06<00:00,  9.80it/s]Chronological forecast: 100%|██████████| 62/62 [00:06<00:00,  9.21it/s]
+[FIRE][calibration] {
+  "n_calibration": 15700,
+  "threshold_z": 4.867030076980591,
+  "I_q50": 2.0611190795898438,
+  "I_q90": 2.894036459922791,
+  "I_q99": 4.020890650749206,
+  "R_q50": 1.5917466282844543,
+  "R_q90": 2.5766725301742555,
+  "R_q99": 4.337816066741944,
+  "z_q95": 2.7609321951866153,
+  "z_q99": 4.867030076980591
+}
+Traceback (most recent call last):
+  File "/data0/lgy/FoRC/TimeGuard/defense_fire.py", line 363, in <module>
+    main()
+  File "/data0/lgy/FoRC/TimeGuard/defense_fire.py", line 359, in main
+    TimeGuardFIRE(cfg, device).run()
+  File "/data0/lgy/FoRC/TimeGuard/defense_fire.py", line 280, in run
+    feat = self.attack_dict["features"].cpu().numpy()
+RuntimeError: Can't call numpy() on Tensor that requires grad. Use tensor.detach().numpy() instead.

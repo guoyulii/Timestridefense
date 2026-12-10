@@ -1,0 +1,26 @@
+{
+  "group_size": 5,
+  "mad_threshold": 3.5,
+  "temperature": 0.75,
+  "min_weight": 0.05,
+  "spread_radius": 1,
+  "score_q50": 0.25155508518218994,
+  "score_q90": 0.4767163097858429,
+  "score_q95": 0.5519242286682129,
+  "score_q99": 0.7470234036445618,
+  "score_q999": 0.8593273162841797,
+  "z_q95": 2.091313123703003,
+  "z_q99": 3.449686288833618,
+  "mean_weight": 0.9682552218437195,
+  "frac_weight_lt_0.5": 0.008980319724858288,
+  "frac_weight_lt_0.2": 0.0,
+  "config": {
+    "group_size": 5,
+    "mad_threshold": 3.5,
+    "temperature": 0.75,
+    "min_weight": 0.05,
+    "spread_radius": 1,
+    "eps": 1e-08
+  },
+  "num_train_windows": 15701
+}
