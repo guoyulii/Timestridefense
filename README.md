@@ -6,6 +6,7 @@ BackTime and TDBA. The repository currently contains two methods:
 - **FIRE** (Forecast Innovation–Revision Envelope), an inference-time defense.
 - **FIRE-v2**, a learned channel-resolved observation-acceptance prototype.
 - **FIRE-v3**, channel-wise maximum-safe observation acceptance.
+- **PARE** (Persistent Anomalous Revision Erasure), post-training model repair.
 - **FoRC** (Forecast-Origin Revision Concentration), a training-time defense.
 
 The adapters target the official
@@ -50,6 +51,12 @@ attack safe-region violation (`1.439975` to `1.253616` mean). Since most samples
 used the maximum solver steps, this run is classified first as numerically
 unsuccessful, following the supplied interpretation rule.
 
+PARE produced the first material positive attack-MAE movement in this sequence:
+`10.971826` to `11.538873` (`+0.567047`). Its mechanism diagnostic also behaved
+as designed, reducing attack max-Z while leaving clean max-Z nearly unchanged.
+However, clean MAE increased by `+0.532595`, so the first pass is classified as
+effective erasure with insufficient preservation, not a successful final defense.
+
 ## Reproduction
 
 1. Clone and set up the official TimeGuard or TDBA repository.
@@ -84,6 +91,11 @@ log are committed directly on `main`.
 The full FIRE-v3 clean and attack diagnostics are attached to the
 [v0.4.0 release](https://github.com/guoyulii/Timestridefense/releases/tag/v0.4.0).
 Its calibration, safety calibration, final JSON, and full log are in Git.
+
+The PARE repaired checkpoint and full attack/clean revision diagnostics are
+attached to the
+[v0.5.0 release](https://github.com/guoyulii/Timestridefense/releases/tag/v0.5.0).
+Probe summaries, repair history, final JSON, calibration, and log are in Git.
 
 ## Status
 

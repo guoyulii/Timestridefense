@@ -128,6 +128,44 @@ tuned and no successful-defense claim is made.
 Small artifacts are under `results/backtime/fire_v3/`; full attack and clean
 diagnostic NPZ files are v0.4.0 release assets.
 
+### PARE first pass
+
+Run completed at `2026-12-10 23:57:23 CST` with exit code 0. Existing BackTime
+artifacts and the frozen poisoned victim were reused. All three packaged PARE
+core tests passed before the experiment.
+
+| Metric | Value |
+|---|---:|
+| Raw clean MAE | 16.654894 |
+| Repaired clean MAE | 17.187489 |
+| Clean MAE delta | +0.532595 |
+| Raw attack MAE | 10.971826 |
+| Repaired attack MAE | 11.538873 |
+| Attack MAE gain | +0.567047 |
+| Raw non-attacked MAE on triggered inputs | 16.941826 |
+| Repaired non-attacked MAE on triggered inputs | 17.432161 |
+| Non-attacked MAE delta | +0.490335 |
+| Oracle attacked-channel risk AUROC / AUPRC | 0.811893 / 0.671330 |
+| Repair active rate | 0.025000 |
+| Mean repair weight | 0.004304 |
+
+Persistent risk had mean `0.184897`, median `0.000998`, q90 `0.557951`, and max
+`0.779461`. Repair weight had median/q95 `0`, q99 `0.184689`, and max `0.716776`.
+
+The mechanism diagnostic behaved as intended: mean attack teacher max-Z fell
+from `2.442485` to repaired max-Z `1.874492`, while clean max-Z changed only from
+`1.734326` to `1.741558`. Persistent-channel oracle discrimination was also
+meaningful. The repair therefore erases the targeted anomalous revision signal,
+but preservation is insufficient: both clean and non-attacked triggered-input
+MAE increased by roughly 0.5. Per the supplied interpretation, the next
+controlled investigation is `lambda_keep`; this first pass is not claimed as a
+successful final defense.
+
+Across eight epochs, training erase loss decreased from `4.276133` to `1.201219`.
+Validation erase loss decreased from `1.791208` to `1.100052`; the full per-epoch
+train/validation loss, keep loss, mean violation, and violation rate are stored
+in `results/backtime/pare/repair_training_history.json`.
+
 ### FoRC
 
 | Stage | Clean MAE | Attack MAE |

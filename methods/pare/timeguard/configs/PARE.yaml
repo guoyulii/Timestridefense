@@ -1,0 +1,42 @@
+PARE:
+  seed: 1
+  model_name: FEDformer
+  dataset: PEMS03
+  attack_save_folder: ./checkpoints/PEMS03_backtime_FEDformer_1212/
+  output_dir: ./outputs/pare/PEMS03_backtime_FEDformer_1212/
+  victim_checkpoint: ./outputs/fire/PEMS03_backtime_FEDformer_1212/victim_poisoned.pth
+  repaired_checkpoint: ./outputs/pare/PEMS03_backtime_FEDformer_1212/pare_repaired.pth
+  force_retrain_victim: false
+
+  token_len: 12
+  seq_len: 12
+  pred_len: 12
+  label_len: 0
+
+  batch_size: 64
+  eval_batch_size: 256
+  learning_rate: 0.0001
+  victim_epochs: 100
+
+  # Channel envelope used only as a probe / repair reference.
+  channel_bins: 64
+  min_bin_count: 64
+  channel_calibration_fpr: 0.001
+  scale_floor_ratio: 0.10
+
+  # Persistent channel reliance.
+  sweep_depth: 6
+  persistence_tail_fraction: 0.05
+
+  # Local repair activation. 0.05 means each channel's upper 5% teacher revision tail
+  # is eligible for repair, then persistent risk decides how strongly it matters.
+  repair_fpr: 0.05
+
+  # Post-training repair. No future labels are used.
+  repair_epochs: 8
+  repair_batch_size: 64
+  repair_learning_rate: 0.00002
+  repair_val_fraction: 0.10
+  repair_patience: 3
+  lambda_keep: 1.0
+  grad_clip: 5.0
