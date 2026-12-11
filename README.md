@@ -8,6 +8,7 @@ BackTime and TDBA. The repository currently contains two methods:
 - **FIRE-v3**, channel-wise maximum-safe observation acceptance.
 - **PARE** (Persistent Anomalous Revision Erasure), post-training model repair.
 - **FOTR** (Forecast-Origin Takeover Reconciliation), convex takeover removal.
+- **FOTR-v2**, suffix takeover selection with debiased reconciliation.
 - **FoRC** (Forecast-Origin Revision Concentration), a training-time defense.
 
 The adapters target the official
@@ -65,6 +66,12 @@ from `10.971826` to `12.142217` (`+1.170391`) while clean MAE changed by only
 caveat: every batch used all 40 solver iterations and the mean final delta was
 `0.030836`, so convergence should be audited further.
 
+FOTR-v2 removed the iterative solver and debiased selected suffix takeovers. It
+raised attack MAE much more (`+5.348399`) and achieved perfect oracle channel
+localization, but clean MAE also increased by `+0.381245`, about 9.5 times the
+v1 clean cost. It therefore fails its stated requirement to retain v1's low
+clean cost and is reported as an over-attribution trade-off, not a replacement.
+
 ## Reproduction
 
 1. Clone and set up the official TimeGuard or TDBA repository.
@@ -107,6 +114,10 @@ Probe summaries, repair history, final JSON, calibration, and log are in Git.
 
 The full FOTR attack and clean takeover diagnostics are attached to the
 [v0.6.0 release](https://github.com/guoyulii/Timestridefense/releases/tag/v0.6.0).
+Its calibration, final JSON, and complete run log are committed on `main`.
+
+The full FOTR-v2 attack and clean diagnostics are attached to the
+[v0.7.0 release](https://github.com/guoyulii/Timestridefense/releases/tag/v0.7.0).
 Its calibration, final JSON, and complete run log are committed on `main`.
 
 ## Status

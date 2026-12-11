@@ -202,6 +202,38 @@ must be audited before treating the configuration as final.
 Small artifacts are under `results/backtime/fotr/`; full attack and clean
 diagnostic NPZ files are v0.6.0 release assets.
 
+### FOTR-v2 first pass
+
+Run completed at `2026-12-11 01:21:42 CST` with exit code 0. Existing BackTime
+artifacts and the frozen poisoned victim were reused. All four packaged FOTR-v2
+core tests passed before the experiment.
+
+| Metric | FOTR v1 | FOTR-v2 |
+|---|---:|---:|
+| Attack MAE gain | +1.170391 | +5.348399 |
+| Clean MAE delta | +0.040335 | +0.381245 |
+| Non-attacked MAE delta | +0.044807 | +0.387545 |
+| Sample AUROC / AUPRC | 0.673100 / 0.586172 | 0.737145 / 0.629076 |
+| Mean-score channel AUROC / AUPRC | 0.987154 / 0.967120 | 1.0 / 1.0 |
+| Median-score channel AUROC / AUPRC | 0.588785 / 0.423380 | 1.0 / 1.0 |
+| Precision at number of attacked channels | 0.943925 | 1.0 |
+
+Raw/defended attack MAE was `10.971826 / 16.320225`; raw/defended clean MAE
+was `16.654894 / 17.036139`. Attack/clean active-channel rates were
+`0.040232 / 0.013609`. Attacked-channel active rate was `0.099338`, compared
+with non-attacked-channel active rate `0.015036` on attacked inputs.
+
+Debiasing materially increases estimated takeover magnitude and attack removal,
+but it does not retain FOTR-v1's low clean cost. The clean delta grew by roughly
+9.5 times and the non-attacked triggered-input delta by roughly 8.6 times. Under
+the supplied decision rule, the suffix model is over-attributing normal forecast
+updates; this first pass is not considered a successful v1 replacement.
+
+Selected onset medians were `2` for attack and `1` for clean; both had means
+near `1.95`. Full distributions are in the committed final JSON. Small artifacts
+are under `results/backtime/fotr_v2/`; full diagnostic NPZ files are v0.7.0
+release assets.
+
 ### FoRC
 
 | Stage | Clean MAE | Attack MAE |
