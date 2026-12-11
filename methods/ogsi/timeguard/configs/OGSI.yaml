@@ -1,0 +1,38 @@
+OGSI:
+  seed: 1
+  model_name: FEDformer
+  dataset: PEMS03
+  attack_save_folder: ./checkpoints/PEMS03_backtime_FEDformer_1212/
+  output_dir: ./outputs/ogsi/PEMS03_backtime_FEDformer_1212/
+  victim_checkpoint: ./outputs/fire/PEMS03_backtime_FEDformer_1212/victim_poisoned.pth
+  force_retrain_victim: false
+
+  token_len: 12
+  seq_len: 12
+  pred_len: 12
+  label_len: 0
+
+  batch_size: 64
+  eval_batch_size: 256
+  learning_rate: 0.0001
+  victim_epochs: 100
+
+  # Reuse the exact localization bank that already produced the FOGU result whenever
+  # it is present. This isolates the new question: does selective invariance mitigate
+  # better than parameter unlearning on the same forecast-origin localization?
+  prefer_external_exposure: true
+  external_exposure_path: ./outputs/fogu/PEMS03_backtime_FEDformer_1212/fogu_training_exposure.npz
+
+  # Fallback FOTR-v2 exposure calibration if the prior bank is unavailable.
+  calibration_windows: 2048
+  exposure_chunk_size: 256
+  calibration_fpr: 0.01
+  scale_floor_ratio: 0.05
+
+  # Fresh final model: 10-epoch reliability-weighted warm-up + 90 OGSI epochs.
+  warmup_epochs: 10
+  ogsi_epochs: 90
+
+  # Robust floor for the post-warm-up normal adjacent-origin revision envelope.
+  # This is a numerical floor, not an attack-selection threshold.
+  revision_scale_floor_ratio: 0.01
