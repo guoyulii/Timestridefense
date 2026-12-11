@@ -23,7 +23,14 @@ import torch
 import torch.nn.functional as F
 import yaml
 from easydict import EasyDict as edict
-from sklearn.metrics import average_precision_score, mean_absolute_error, roc_auc_score
+from sklearn.metrics import (
+    average_precision_score,
+    f1_score,
+    mean_absolute_error,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
 from torch import optim
 from torch.utils.data import DataLoader
 from tqdm import tqdm
@@ -42,6 +49,15 @@ from fotr_v2_core import (
 
 MODEL_MAP = {"FEDformer": FEDformer, "TimesNet": TimesNet, "SimpleTM": SimpleTM}
 BASE_COMMIT = "db001c5548a358b1db6fbd6dbd8a227d8a6182ea"
+
+
+def timeguard_fder(mae_c_und, mae_p_und, mae_c, mae_p):
+    """TimeGuard FDER; undefended backdoored victim is the reference."""
+    eps = 1e-12
+    rho_p = 1.0 - float(mae_p_und) / max(float(mae_p), eps)
+    rho_c = 1.0 - float(mae_c_und) / max(float(mae_c), eps)
+    fder = (max(0.0, rho_p) - max(0.0, rho_c) + 1.0) / 2.0
+    return float(rho_p), float(rho_c), float(np.clip(fder, 0.0, 1.0))
 
 
 def seed_torch(seed: int = 1) -> None:
@@ -357,6 +373,15 @@ class TimeGuardFOTRv2:
         y_sample = np.concatenate([np.zeros(len(clean_sample_score)), np.ones(len(atk_sample_score))])
         s_sample = np.concatenate([clean_sample_score, atk_sample_score])
 
+        # Use the defense's own calibrated decisions; do not fit an oracle F1 threshold.
+        attack_sample_flag = np.any(attack_res["active_channels"].astype(bool), axis=1)
+        clean_sample_flag = np.any(clean_res["active_channels"].astype(bool), axis=1)
+        y_pred_sample = np.concatenate([clean_sample_flag, attack_sample_flag]).astype(np.int64)
+
+        rho_mae_p, rho_mae_c, fder = timeguard_fder(
+            raw_clean, raw_attack, def_clean, def_attack
+        )
+
         active_attack = attack_res["active_channels"].astype(bool)
         active_clean = clean_res["active_channels"].astype(bool)
         onset_attack = attack_res["onset_index"][active_attack]
@@ -371,6 +396,13 @@ class TimeGuardFOTRv2:
             "raw_attack_mae": raw_attack,
             "defended_attack_mae": def_attack,
             "attack_mae_gain": def_attack - raw_attack,
+            "MAE_C": def_clean,
+            "MAE_P": def_attack,
+            "FDER": fder,
+            "rho_MAE_C": rho_mae_c,
+            "rho_MAE_P": rho_mae_p,
+            "MAE_C_undefended": raw_clean,
+            "MAE_P_undefended": raw_attack,
             "raw_nonattacked_mae_on_triggered_inputs": raw_non,
             "defended_nonattacked_mae_on_triggered_inputs": def_non,
             "nonattacked_mae_delta": def_non - raw_non,
@@ -384,6 +416,11 @@ class TimeGuardFOTRv2:
             "clean_selected_onset": distribution_summary(onset_clean),
             "oracle_sample_attack_vs_clean_auroc": float(roc_auc_score(y_sample, s_sample)),
             "oracle_sample_attack_vs_clean_auprc": float(average_precision_score(y_sample, s_sample)),
+            "sample_detection_f1": float(f1_score(y_sample, y_pred_sample, zero_division=0)),
+            "sample_detection_precision": float(precision_score(y_sample, y_pred_sample, zero_division=0)),
+            "sample_detection_recall": float(recall_score(y_sample, y_pred_sample, zero_division=0)),
+            "sample_detection_clean_fpr": float(np.mean(clean_sample_flag)),
+            "sample_detection_attack_tpr": float(np.mean(attack_sample_flag)),
             "oracle_attacked_channel_auroc_mean_score": float(roc_auc_score(positive_channels, channel_mean_attack)),
             "oracle_attacked_channel_auprc_mean_score": float(average_precision_score(positive_channels, channel_mean_attack)),
             "oracle_attacked_channel_auroc_median_score": float(roc_auc_score(positive_channels, channel_median_attack)),
@@ -397,6 +434,18 @@ class TimeGuardFOTRv2:
 
         with open(self.output_dir / "final_results.json", "w") as f:
             json.dump(summary, f, indent=2)
+        with open(self.output_dir / "timeguard_metrics.json", "w") as f:
+            json.dump({
+                "MAE_C_undefended": raw_clean,
+                "MAE_P_undefended": raw_attack,
+                "MAE_C": def_clean,
+                "MAE_P": def_attack,
+                "rho_MAE_C": rho_mae_c,
+                "rho_MAE_P": rho_mae_p,
+                "FDER": fder,
+                "AUROC": summary["oracle_sample_attack_vs_clean_auroc"],
+                "F1": summary["sample_detection_f1"],
+            }, f, indent=2)
         print("\n[FOTR-v2] FINAL RESULTS\n" + json.dumps(summary, indent=2))
         return summary
 
