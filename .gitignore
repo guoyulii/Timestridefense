@@ -7,3 +7,6 @@ data/
 datasets/
 checkpoints/
 
+
+*.log
+.pytest_cache/
